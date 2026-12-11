@@ -53,7 +53,9 @@ messages.*
 dist/
 build/
 *.egg-info/
+__editable__.*
 *.egg
+__editable__.*
 
 # ── IDE & Editor Temporary Files ───────────────────────────────────────────
 .idea/

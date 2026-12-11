@@ -1,0 +1,57 @@
+# Scenario: Boundary edge cases for the 5-minute rolling window
+#
+# Window rule: event at exactly anchor + 5 minutes IS included (<=).
+#              Event at anchor + 5 minutes + 1 second is NOT included (>).
+#
+# Case A — IP 203.0.113.200: 5 failures spanning exactly 5 minutes (0:00 to 5:00)
+#   Anchor = 18:00:00, win_end = 18:05:00
+#   Failure at 18:05:00 is AT the boundary → included → 5 events qualify → SOC-001 fires
+#   Expected: SOC-001 YES
+#
+# Case B — IP 203.0.113.201: 4 failures then 1 failure at boundary+1 second
+#   Anchor = 18:10:00, win_end = 18:15:00
+#   Failure at 18:15:01 is PAST the boundary → excluded → only 4 in window → SOC-001 NO
+#   Expected: SOC-001 NO
+#
+# Case C — IP 203.0.113.202: SOC-002 boundary — failure exactly at success_ts − 5 minutes
+#   5 failures at 18:20:00..18:23:20, success at 18:25:00
+#   window_start = 18:25:00 − 5min = 18:20:00; failure at 18:20:00 qualifies (>=)
+#   Expected: SOC-001 YES, SOC-002 YES
+#
+# Case D — IP 203.0.113.203: SOC-002 — success at exact same time as failure (strict <)
+#   5 failures at 18:30:00..18:33:20, success also at 18:30:00
+#   failure at 18:30:00 is NOT strictly < 18:30:00 → excluded → 0 qualifying failures → SOC-002 NO
+#   SOC-001 fires (5 failures within window regardless)
+#   Expected: SOC-001 YES, SOC-002 NO
+#
+# All events parsed with reference_year=2024
+
+# --- Case A: exactly at boundary → SOC-001 fires ---
+Dec 10 18:00:00 prodserver sshd[7001]: Failed password for lena from 203.0.113.200 port 65001 ssh2
+Dec 10 18:01:00 prodserver sshd[7002]: Failed password for lena from 203.0.113.200 port 65002 ssh2
+Dec 10 18:02:00 prodserver sshd[7003]: Failed password for lena from 203.0.113.200 port 65003 ssh2
+Dec 10 18:03:00 prodserver sshd[7004]: Failed password for lena from 203.0.113.200 port 65004 ssh2
+Dec 10 18:05:00 prodserver sshd[7005]: Failed password for lena from 203.0.113.200 port 65005 ssh2
+
+# --- Case B: 1 second past boundary → SOC-001 does NOT fire ---
+Dec 10 18:10:00 prodserver sshd[7010]: Failed password for mike from 203.0.113.201 port 65010 ssh2
+Dec 10 18:11:00 prodserver sshd[7011]: Failed password for mike from 203.0.113.201 port 65011 ssh2
+Dec 10 18:12:00 prodserver sshd[7012]: Failed password for mike from 203.0.113.201 port 65012 ssh2
+Dec 10 18:13:00 prodserver sshd[7013]: Failed password for mike from 203.0.113.201 port 65013 ssh2
+Dec 10 18:15:01 prodserver sshd[7014]: Failed password for mike from 203.0.113.201 port 65014 ssh2
+
+# --- Case C: failure at window_start → included → SOC-001 + SOC-002 fire ---
+Dec 10 18:20:00 prodserver sshd[7020]: Failed password for nora from 203.0.113.202 port 65020 ssh2
+Dec 10 18:20:50 prodserver sshd[7021]: Failed password for nora from 203.0.113.202 port 65021 ssh2
+Dec 10 18:21:40 prodserver sshd[7022]: Failed password for nora from 203.0.113.202 port 65022 ssh2
+Dec 10 18:22:30 prodserver sshd[7023]: Failed password for nora from 203.0.113.202 port 65023 ssh2
+Dec 10 18:23:20 prodserver sshd[7024]: Failed password for nora from 203.0.113.202 port 65024 ssh2
+Dec 10 18:25:00 prodserver sshd[7025]: Accepted password for nora from 203.0.113.202 port 65025 ssh2
+
+# --- Case D: success at same timestamp as earliest failure → failures not strictly < success_ts ---
+Dec 10 18:30:00 prodserver sshd[7030]: Failed password for oscar from 203.0.113.203 port 65030 ssh2
+Dec 10 18:30:50 prodserver sshd[7031]: Failed password for oscar from 203.0.113.203 port 65031 ssh2
+Dec 10 18:31:40 prodserver sshd[7032]: Failed password for oscar from 203.0.113.203 port 65032 ssh2
+Dec 10 18:32:30 prodserver sshd[7033]: Failed password for oscar from 203.0.113.203 port 65033 ssh2
+Dec 10 18:33:20 prodserver sshd[7034]: Failed password for oscar from 203.0.113.203 port 65034 ssh2
+Dec 10 18:30:00 prodserver sshd[7035]: Accepted password for oscar from 203.0.113.203 port 65035 ssh2

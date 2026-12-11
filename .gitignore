@@ -1,0 +1,77 @@
+# SentinelLog V1 — .gitignore
+
+# ── Python Virtual Environment ─────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Python Bytecode & Cache ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# ── Pytest ─────────────────────────────────────────────────────────────────
+.pytest_cache/
+.cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ── Streamlit ──────────────────────────────────────────────────────────────
+.streamlit/secrets.toml
+
+# ── Environment Files & Secrets ────────────────────────────────────────────
+.env
+.env.*
+*.secret
+secrets/
+
+# ── SQLite Databases (future Milestone 3) ──────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# ── Real authentication log files ──────────────────────────────────────────
+# The synthetic datasets in data/samples/ are explicitly kept (see below).
+# These patterns exclude common real-log filenames and locations.
+auth.log
+auth.log.*
+secure
+secure.*
+syslog
+syslog.*
+messages
+messages.*
+/logs/
+/log/
+
+# ── Build & Distribution ───────────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ── IDE & Editor Temporary Files ───────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── AI-assistant context brief (not for public release) ───────────────────
+context.md
+
+# ── Bob AI assistant workspace ─────────────────────────────────────────────
+.bob/
+
+# ── Explicitly keep synthetic datasets ────────────────────────────────────
+!data/
+!data/samples/
+!data/samples/*.log
+!data/samples/README.md

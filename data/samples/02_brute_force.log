@@ -1,0 +1,9 @@
+# Scenario: Brute-force authentication attempts from 203.0.113.42
+# Expected: SOC-001 triggered (>=5 failures from same IP within 5 minutes)
+# All events parsed with reference_year=2024
+Dec 10 14:00:00 prodserver sshd[3001]: Failed password for alice from 203.0.113.42 port 61001 ssh2
+Dec 10 14:00:45 prodserver sshd[3002]: Failed password for alice from 203.0.113.42 port 61002 ssh2
+Dec 10 14:01:30 prodserver sshd[3003]: Failed password for alice from 203.0.113.42 port 61003 ssh2
+Dec 10 14:02:15 prodserver sshd[3004]: Failed password for alice from 203.0.113.42 port 61004 ssh2
+Dec 10 14:03:00 prodserver sshd[3005]: Failed password for alice from 203.0.113.42 port 61005 ssh2
+Dec 10 14:30:00 prodserver sshd[3006]: Accepted password for bob from 10.0.0.2 port 61006 ssh2

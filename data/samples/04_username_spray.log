@@ -1,0 +1,10 @@
+# Scenario: Credential spray — one IP targeting five distinct usernames
+# Expected: SOC-001 triggered (>=5 failures from same IP within 5 minutes)
+#           SOC-003 triggered (>=5 distinct usernames from same IP within 5 minutes)
+# All events parsed with reference_year=2024
+Dec 10 16:00:00 prodserver sshd[5001]: Failed password for alice from 203.0.113.77 port 63001 ssh2
+Dec 10 16:00:40 prodserver sshd[5002]: Failed password for bob from 203.0.113.77 port 63002 ssh2
+Dec 10 16:01:20 prodserver sshd[5003]: Failed password for charlie from 203.0.113.77 port 63003 ssh2
+Dec 10 16:02:00 prodserver sshd[5004]: Failed password for diana from 203.0.113.77 port 63004 ssh2
+Dec 10 16:02:40 prodserver sshd[5005]: Failed password for eve from 203.0.113.77 port 63005 ssh2
+Dec 10 16:30:00 prodserver sshd[5006]: Accepted password for carol from 10.0.0.3 port 63006 ssh2

@@ -1,0 +1,16 @@
+# SentinelLog V1 — Project Dependencies
+# Generated: 2026-12-10
+# Python: 3.14.10
+# Environment: .venv (isolated, do not install globally)
+#
+# Direct dependencies:
+#   streamlit   — dashboard UI
+#   plotly      — charts and visualizations
+#   pytest      — test runner
+#   sqlite3     — bundled in Python stdlib, not listed here
+#
+# To install: activate .venv, then run: pip install -r requirements.txt
+
+streamlit==1.68.0
+plotly==7.2.0
+pytest==9.2.0

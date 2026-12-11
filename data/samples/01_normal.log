@@ -1,0 +1,5 @@
+Dec 10 09:00:01 prodserver sshd[2001]: Accepted password for alice from 10.0.0.1 port 55001 ssh2
+Dec 10 09:01:00 prodserver sshd[2002]: Accepted publickey for bob from 10.0.0.2 port 55002 ssh2
+Dec 10 09:05:00 prodserver sshd[2003]: Failed password for charlie from 10.0.0.3 port 55003 ssh2
+Dec 10 09:06:00 prodserver sshd[2004]: Accepted password for charlie from 10.0.0.3 port 55004 ssh2
+Dec 10 09:10:00 prodserver sshd[2005]: Accepted password for alice from 10.0.0.1 port 55005 ssh2

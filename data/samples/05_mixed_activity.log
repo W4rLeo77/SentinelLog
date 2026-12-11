@@ -1,0 +1,37 @@
+# Scenario: Mixed normal activity and multiple suspicious patterns
+#
+# Expected alerts:
+#   SOC-001: IP 203.0.113.100 — 5 failures for 'frank' at 17:00-17:03
+#   SOC-001: IP 203.0.113.101 — 5 failures across 5 usernames at 17:10-17:13
+#   SOC-002: IP 203.0.113.100 — success for 'frank' at 17:04 after 5 failures
+#   SOC-003: IP 203.0.113.101 — 5 distinct usernames at 17:10-17:13
+#
+# Normal activity (should not trigger any rule):
+#   alice from 10.0.0.10 — single successful logins, no failures
+#   bob from 10.0.0.11 — one failure then immediate success (below threshold)
+#
+# All events parsed with reference_year=2024
+
+# --- Normal activity: alice ---
+Dec 10 17:00:00 prodserver sshd[6001]: Accepted password for alice from 10.0.0.10 port 64001 ssh2
+Dec 10 17:05:00 prodserver sshd[6002]: Accepted publickey for alice from 10.0.0.10 port 64002 ssh2
+Dec 10 17:20:00 prodserver sshd[6003]: Accepted password for alice from 10.0.0.10 port 64003 ssh2
+
+# --- Normal activity: bob (1 failure, then success — below SOC-001 threshold) ---
+Dec 10 17:01:00 prodserver sshd[6004]: Failed password for bob from 10.0.0.11 port 64004 ssh2
+Dec 10 17:01:30 prodserver sshd[6005]: Accepted password for bob from 10.0.0.11 port 64005 ssh2
+
+# --- Suspicious: brute-force + success for frank (SOC-001 + SOC-002) ---
+Dec 10 17:00:10 prodserver sshd[6010]: Failed password for frank from 203.0.113.100 port 64010 ssh2
+Dec 10 17:00:50 prodserver sshd[6011]: Failed password for frank from 203.0.113.100 port 64011 ssh2
+Dec 10 17:01:30 prodserver sshd[6012]: Failed password for frank from 203.0.113.100 port 64012 ssh2
+Dec 10 17:02:10 prodserver sshd[6013]: Failed password for frank from 203.0.113.100 port 64013 ssh2
+Dec 10 17:02:50 prodserver sshd[6014]: Failed password for frank from 203.0.113.100 port 64014 ssh2
+Dec 10 17:04:00 prodserver sshd[6015]: Accepted password for frank from 203.0.113.100 port 64015 ssh2
+
+# --- Suspicious: credential spray (SOC-001 + SOC-003) ---
+Dec 10 17:10:00 prodserver sshd[6020]: Failed password for grace from 203.0.113.101 port 64020 ssh2
+Dec 10 17:10:40 prodserver sshd[6021]: Failed password for heidi from 203.0.113.101 port 64021 ssh2
+Dec 10 17:11:20 prodserver sshd[6022]: Failed password for ivan from 203.0.113.101 port 64022 ssh2
+Dec 10 17:12:00 prodserver sshd[6023]: Failed password for judy from 203.0.113.101 port 64023 ssh2
+Dec 10 17:12:40 prodserver sshd[6024]: Failed password for kevin from 203.0.113.101 port 64024 ssh2

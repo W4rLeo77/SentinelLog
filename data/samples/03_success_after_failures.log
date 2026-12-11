@@ -1,0 +1,11 @@
+# Scenario: Repeated failures for alice from 203.0.113.55 followed by success
+# Expected: SOC-001 triggered (>=5 failures from same IP within 5 minutes)
+#           SOC-002 triggered (success for same IP+username after >=5 failures within window)
+# All events parsed with reference_year=2024
+Dec 10 15:00:00 prodserver sshd[4001]: Failed password for alice from 203.0.113.55 port 62001 ssh2
+Dec 10 15:00:40 prodserver sshd[4002]: Failed password for alice from 203.0.113.55 port 62002 ssh2
+Dec 10 15:01:20 prodserver sshd[4003]: Failed password for alice from 203.0.113.55 port 62003 ssh2
+Dec 10 15:02:00 prodserver sshd[4004]: Failed password for alice from 203.0.113.55 port 62004 ssh2
+Dec 10 15:02:40 prodserver sshd[4005]: Failed password for alice from 203.0.113.55 port 62005 ssh2
+Dec 10 15:03:20 prodserver sshd[4006]: Accepted password for alice from 203.0.113.55 port 62006 ssh2
+Dec 10 15:30:00 prodserver sshd[4007]: Accepted password for bob from 10.0.0.2 port 62007 ssh2
